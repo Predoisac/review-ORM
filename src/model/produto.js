@@ -8,9 +8,9 @@ class Produto {
                 primaryKey: true,
                 autoIncrement: true
             },
-            nome: {type: bancodados.db.Sequelize.STRING},
-            disponivel: {type: bancodados.db.Sequelize.BOOLEAN},
-            qtde: {type: bancodados.db.Sequelize.INTEGER},
+            nome: { type: bancodados.db.Sequelize.STRING },
+            disponivel: { type: bancodados.db.Sequelize.BOOLEAN },
+            qtde: { type: bancodados.db.Sequelize.INTEGER },
         })
     }
 }

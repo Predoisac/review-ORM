@@ -4,39 +4,48 @@ class ControllerProduto {
     async PegarTodos(req, res) {
         try {
             const produtos = await ServiceProduto.PegarTodos()
-            res.status(200).send({data: produtos})
+
+            res.status(200).send({ data: produtos })
         } catch (error) {
             res.status(500).send({ msg: error.message })
         }
     }
     async PegarUm(req, res) {
         try {
-            res.status(200).send('oi')
+            const id = req.params.id
+            const produto = await ServiceProduto.PegarUm(id)
+            res.status(200).send({ data: produto })
         } catch (error) {
             res.status(500).send({ msg: error.message })
         }
     }
     async Criar(req, res) {
         try {
-            const {nome, disponivel, qtde} = req.body
+            const { nome, disponivel, qtde } = req.body
             await ServiceProduto.Criar(nome, disponivel, qtde)
-            res.status(201).send('oi')
+
+            res.status(201).send()
         } catch (error) {
             res.status(500).send({ msg: error.message })
         }
     }
     async Alterar(req, res) {
         try {
-            const {nome, disponivel, qtde} = req.body
-            await ServiceProduto.Alterar(nome, disponivel, qtde)
-            res.status(200).send('oi')
+            const id = req.params.id
+            const { nome, disponivel, qtde } = req.body
+            await ServiceProduto.Alterar(id, nome, disponivel, qtde)
+
+            res.status(200).send()
         } catch (error) {
             res.status(500).send({ msg: error.message })
         }
     }
     async Deletar(req, res) {
         try {
-            res.status(200).send('oi')
+            const id = req.params.id
+            await ServiceProduto.Deletar(id)
+
+            res.status(204).send()
         } catch (error) {
             res.status(500).send({ msg: error.message })
         }
